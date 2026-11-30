@@ -1,41 +1,35 @@
-# Task 155 — DentXpert post-pitch review and retrospective
+# Task 155 — November 30 retrospective
 
-**Prepared:** 2026-11-21. **Formal review date:** 2026-11-30. **Status:** evidence-backed preliminary review, not a completed November 30 sign-off.
+**Performed:** 2026-11-30. **Task 155: COMPLETE (evidence review and prioritization). Production release: HOLD.** Classroom feedback unavailable; this is a technical retrospective, not confirmation of pitch delivery.
 
-## Evidence confirmed through November 21
-- Repository: `Reyansh-15/dentxpert-home-scanner`.
-- Eight-page concept-only website has been merged and publicly deployed. Original PR #1 merged at `9d085e65224399bdd2be6dfba07157e2ed3d53ab`.
-- Commit `cbc7fc1879c96ddd38972bb272bf34968bab0013`: static checks passed (run 44869045017); browser checks passed (run 44869044999); GitHub Pages build and deployment passed (run 44869044746). Separate custom publish workflow failed (run 44869044984). Investigate that failure; do not call all deployment checks green.
-- Previous allowlisted publish commit `cb16079f6c4d67b1cc2d3a3042f5cfcfab7450c7` succeeded in custom publishing and GitHub Pages runs. No consent-dependent film is intentionally included in the allowlisted site.
-- `PUBLIC_CLAIMS_AUDIT_2026-11-20.md` reviews concept-only wording. `RELEASE_ROLLBACK.md` documents rollback instructions but does not establish an off-platform archive or rehearsal.
+## Evidence reviewed
+Main HEAD before documentation updates: `e1d474a499d4a5293db87b9640cd9cbc0848c27e`. GitHub Actions queried November 30; all four exact-SHA runs completed November 27 UTC:
+- [Static checks](https://github.com/Reyansh-15/dentxpert-home-scanner/actions/runs/46024695856): success.
+- [Chromium browser checks](https://github.com/Reyansh-15/dentxpert-home-scanner/actions/runs/46024695930): success.
+- [Allowlisted publisher](https://github.com/Reyansh-15/dentxpert-home-scanner/actions/runs/46024695867): success.
+- [Pages build/deployment](https://github.com/Reyansh-15/dentxpert-home-scanner/actions/runs/46024695782): success.
 
-## What worked
-1. Concept-only disclosures were retained during publication.
-2. Automated Chromium and static checks were integrated into the main branch.
-3. A restricted publishing artifact was introduced to avoid copying repository internals and unconsented media into the hosted artifact.
-4. Release decisions and outstanding evidence are recorded rather than inferred.
+Browser test source covers 27 page/viewport combinations (375, 768, 1440 px), workspace persistence and task transitions, storage-denial handling, palette focus restoration, reduced motion and other interaction checks. This is local Chromium automation, not independent production or assistive-technology testing. No fresh November 30 execution is claimed; documentation commits require separate CI. Earlier cancelled deployments are historical; dual publishing authority remains a risk.
 
-## What needs improvement
-1. Two GitHub Pages deployment mechanisms exist and can race or fail independently; simplify to one verified publishing path.
-2. Browser automation is not a full accessibility certification. Check screen readers, zoom and theme contrast separately.
-3. Off-platform archive and rollback rehearsal are still unverified.
-4. Media rights and captions remain unverified; keep media withheld.
-5. Classroom presentation and teacher feedback are owned by the student; no feedback has been provided to this report.
+## Website and issue review
+Independent HTTP inspection of [home](https://reyansh-15.github.io/dentxpert-home-scanner/) and [Command Center](https://reyansh-15.github.io/dentxpert-home-scanner/command-center.html) attempted November 30; inspection tool returned inaccessible for both. Neither uptime nor outage established. Homepage source explicitly excludes working device, diagnosis, accuracy claims, regulatory approval and sale. Its no-personal-data wording needs reconciliation with authentication before release. No qualified clinical review or authenticated RLS test performed.
+Issues [#4](https://github.com/Reyansh-15/dentxpert-home-scanner/issues/4), [#5](https://github.com/Reyansh-15/dentxpert-home-scanner/issues/5), [#6](https://github.com/Reyansh-15/dentxpert-home-scanner/issues/6) remain open. PR #7 (Research Notes 404 allowlist fix) is closed; November 26 quality-gate record documents merge and successful CI. Do not close umbrella issues based on retrospective alone.
 
-## Prioritized follow-up
-- **P0 — Release integrity:** resolve failing custom publish workflow and verify the live site externally; do not expose development files or media.
-- **P0 — Medical safety:** preserve explicit concept-only labels; never imply validated diagnostic performance.
-- **P1 — Accessibility:** screen-reader, keyboard, 200–400% zoom, reduced-motion and light/dark contrast audit.
-- **P1 — Resilience:** create off-platform backup, test rollback on a safe branch, record recovery steps.
-- **P2 — Experience:** refine visual polish and interactive components with browser regression checks.
-- **P2 — Presentation evidence:** incorporate actual teacher feedback if the student shares it.
+## Presentation and backup
+Reviewed PITCH_SCRIPT.md and presentation/offline-pitch.html: draft two-minute script and self-contained offline HTML exist. Neither proves timed rehearsal, classroom equipment readiness, delivery or teacher feedback. Both describe an illustrative film; update presentation wording to reflect public media hold. No narrator/guardian consent or verified caption synchronization established. Keep film withheld.
+OFF_PLATFORM_BACKUP_EVIDENCE_2026-11-21.md documents an independent Drive copy of the November 21 public-site artifact (50,645 bytes, artifact 14696572088), with recorded Drive readback. This is historical documented evidence, not a fresh Drive verification, full source archive, checksum recomputation or restore rehearsal.
 
-## November 30 finalization checklist
-- [ ] Re-run and record exact-SHA CI and deployment results on November 30.
-- [ ] Recheck production URLs, navigation, accessibility and privacy/medical copy.
-- [ ] Compare completed vs unverified tasks without retroactive guesswork.
-- [ ] Include real pitch feedback only if supplied by the student.
-- [ ] Record lessons, owners, next milestones and final decision.
-- [ ] Sign off task 155 **only after** the dated review is actually performed.
+## Lessons and prioritized follow-up
+| Priority | Owner | Next milestone / acceptance evidence |
+|---|---|---|
+| P0 | Repository maintainer | Reconcile dual Pages publishing authority; inspect actual served artifact and all public routes, record HTTP/browser evidence. |
+| P0 | Backend maintainer | Verify authentication and owner isolation with authorized test accounts; reconcile privacy wording; no sensitive or medical data. |
+| P0 | Qualified reviewer | Maintain concept-only claims; obtain independent scientific review before any efficacy claim. |
+| P1 | QA | Manual screen reader, keyboard, 200–400% zoom, both themes, physical devices; record findings, not certification. |
+| P1 | Maintainer | Archive current source and deployment off-platform, verify checksum and safe restore/rollback. |
+| P1 | Student and guardian as applicable | Keep media withheld unless permissions and captions verified; correct offline pitch wording. |
+| P2 | Product/build | Deliver distinct interactive workspace and content factory; test real workflows, avoid decorative duplicates and paid ad commitments. |
+| P2 | Student | Supply actual rehearsal, delivery and feedback evidence if available; no invented classroom outcome. |
 
-**Decision as of November 21:** Preliminary retrospective prepared. Task 155 is not yet complete because the specified November 30 review has not occurred.
+## Register decision
+141 and 147: verified automated responsive and regression checks for reviewed candidate; 148–149: documented original merge and successful concept-only publishing; 151: draft prepared. 142–146, 150, 152–154 remain open or partial. 155 complete because the dated retrospective was performed, with evidence and limitations recorded. No claim of 155/155, full accessibility, production readiness, or purchases.
